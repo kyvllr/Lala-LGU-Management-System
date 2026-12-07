@@ -1,4 +1,4 @@
-// Script to backfill missing PersonalDataSheet govId.idType values.
+  // Script to backfill missing PersonalDataSheet govId.idType values.
 // Usage: node migrate_pds_govid_idtype.js
 
 const mongoose = require('mongoose');
