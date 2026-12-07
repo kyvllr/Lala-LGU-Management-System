@@ -89,11 +89,6 @@ export default function ApprovePendingStaff({ canReviewProfileRequests = false }
   useEffect(() => {
     fetchPendingStaffs();
     fetchProfileUpdateRequests();
-    const interval = setInterval(() => {
-      fetchPendingStaffs();
-      fetchProfileUpdateRequests();
-    }, 5000);
-    return () => clearInterval(interval);
   }, [fetchPendingStaffs, fetchProfileUpdateRequests]);
 
   useEffect(() => {
@@ -182,7 +177,6 @@ export default function ApprovePendingStaff({ canReviewProfileRequests = false }
           >
             Refresh Now
           </button>
-          <span className="ml-4">(Auto-refreshes every 5 seconds)</span>
         </div>
       </div>
 
