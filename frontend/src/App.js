@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { FiPower, FiMenu, FiX, FiCheck, FiCalendar } from 'react-icons/fi';
 import { MdDashboard, MdGroup, MdApproval, MdFlightTakeoff } from 'react-icons/md';
-import { TbFileText, TbClipboardList, TbPlane, TbTicket, TbBell, TbX, TbUser, TbFile, TbCalculator, TbHistory, TbFileCheck, TbCalendarEvent, TbFolderOpen } from 'react-icons/tb';
+import { TbFileText, TbClipboardList, TbPlane, TbTicket, TbBell, TbX, TbUser, TbFile, TbCalculator, TbHistory, TbFileCheck, TbCalendarEvent, TbFolderOpen, TbHome } from 'react-icons/tb';
 import { authAPI, leaveAPI, personalDataSheetAPI, travelOrderAPI, overtimeAPI, staffAPI } from './api';
 import { clearLeaveRecordLocalStorage } from './clearLocalStorage';
 import calculateLengthOfService from './utils/calculateLengthOfService';
@@ -1167,6 +1167,20 @@ function AppContent() {
             onClick={() => {
               setShowNotifications(false);
               setShowProfileMenu(false);
+              navigate('/home');
+            }}
+            className={navIconButtonClass}
+            title="Go to homepage"
+            aria-label="Go to homepage"
+          >
+            <TbHome size={24} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setShowNotifications(false);
+              setShowProfileMenu(false);
               setShowCalculatorModal(true);
             }}
             className={navIconButtonClass}
@@ -1600,6 +1614,7 @@ function AppContent() {
                 </PrivateRoute>
               }
             />
+            <Route path="/home" element={<Home />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
 
