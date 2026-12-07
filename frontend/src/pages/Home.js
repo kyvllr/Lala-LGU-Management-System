@@ -45,7 +45,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
+    <main className="min-h-screen bg-slate-50 text-slate-800">
       <header className="border-b border-blue-100 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Municipality of Lala home">
@@ -270,6 +270,6 @@ export default function Home() {
           <p>For HRIS account assistance, please contact your department Head Officer or the HR office.</p>
         </div>
       </footer>
-    </div>
+    </main>
   );
 }
